@@ -2,7 +2,7 @@
 
 A transparent RAG evaluation workbench that scores retrieval quality, groundedness, and response relevance across uploaded documents without fabricating missing API scores.
 
-**[Live Demo](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)**
+**[Live Demo](https://sargunan-rag-lab.streamlit.app/)**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-sargunan--c%2Frag--evaluation--lab-181717?logo=github)](https://github.com/sargunan-c/rag-evaluation-lab)
 
@@ -263,7 +263,7 @@ pytest -v
 
 ## Live Demo & Screenshots
 
-- **Live Demo**: [https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)
+- **Live Demo**: [https://sargunan-rag-lab.streamlit.app/](https://sargunan-rag-lab.streamlit.app/)
 - **Troubleshooting**: First load may take 30–60 seconds if the app is waking from sleep.
 
 ### Overview
