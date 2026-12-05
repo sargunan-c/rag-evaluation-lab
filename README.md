@@ -266,12 +266,17 @@ pytest -v
 - **Live Demo**: [https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)
 - **Troubleshooting**: First load may take 30–60 seconds if the app is waking from sleep.
 
-> SCREENSHOTS NEEDED: capture overview.png, upload_probe.png, results.png from the live demo and place in docs/screenshots/
+### Overview
+![Overview Page](docs/screenshots/overview.png)
+*Overview page showing metric definitions, workflow diagram, **Load sample runbook and 4 Q&A pairs** trigger, and pipeline-ready state.*
 
-Required captures from the live deployed workflow:
-1. `docs/screenshots/overview.png` — Overview page showing the **Load sample runbook and 4 Q&A pairs** action and readiness summary
-2. `docs/screenshots/upload_probe.png` — Document Upload / Retrieval Probe view showing chunking and cosine-similarity results
-3. `docs/screenshots/results.png` — Results Dashboard displaying metric cards and `Partial` / `N/A` diagnostics
+### Document Upload & Retrieval Probe
+![Document Upload and Retrieval Probe](docs/screenshots/upload_probe.png)
+*Document Upload view displaying chunk previews, built FAISS index metadata, and cosine-similarity retrieval probe results.*
+
+### Results Dashboard
+![Results Dashboard](docs/screenshots/results.png)
+*Results Dashboard showing aggregate metric cards, ECharts comparison, and explicit Partial/N/A diagnostics after HTTP 503 retry exhaustion.*
 
 ---
 
