@@ -1,52 +1,14 @@
 # RAG Evaluation Lab
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Ragas](https://img.shields.io/badge/Ragas-0.4.4-059669)](https://docs.ragas.io/)
-[![Google GenAI](https://img.shields.io/badge/Google%20GenAI-3.7.0-1D4ED8)](https://ai.google.dev/)
+A transparent RAG evaluation workbench that scores retrieval quality, groundedness, and response relevance across uploaded documents without fabricating missing API scores.
 
-A transparent, engineering-focused **Retrieval-Augmented Generation (RAG) evaluation workbench** built with **Streamlit**, **Ragas**, **Google Gemini (`google-genai`)**, **FAISS**, and **PyMuPDF**.
+**[Live Demo](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)**
 
----
+[![GitHub Repo](https://img.shields.io/badge/GitHub-sargunan--c%2Frag--evaluation--lab-181717?logo=github)](https://github.com/sargunan-c/rag-evaluation-lab)
 
-## Problem Statement & Overview
+Built with Python, Ragas, Gemini API, Streamlit.
 
-Generic "chat with your PDF" interfaces do not reveal *why* a RAG pipeline underperforms. A low-quality answer may stem from noisy chunk retrieval, unsupported claims hallucinated beyond retrieved evidence, or an incomplete response that fails to address the question.
-
-**RAG Evaluation Lab** isolates retrieval and generation failure modes in a reproducible multi-page workflow:
-
-- **Controlled In-Memory Pipeline**: Validates and extracts `.pdf` and `.txt` files in memory (`<= 10 MB` default per file), splits text along section headings, paragraph breaks, sentence boundaries, and word boundaries without broken fragments, and indexes chunks into a cosine-similarity **FAISS** (`IndexFlatIP`) vector store.
-- **Relevance-Pruned Retrieval**: Filters weak lower-ranked chunks using configurable cosine-similarity floor (`min_similarity = 0.15`) and top-match ratio (`min_score_ratio = 0.50`) thresholds while retaining the strongest positive match under default settings.
-- **Independent Ragas Scoring**: Evaluates each question across **Context Precision**, **Faithfulness**, and **Answer Relevancy** using `gemini-3.5-flash-lite` (default) and `gemini-embedding-001`.
-- **Zero Fabricated Scores & Resilient Execution**: Bounds judge concurrency (`2` concurrent judge calls), enforces `60s` request timeouts, retries transient `429`/`500`/`503`/`504` and timeout errors with exponential backoff, jitter, and `Retry-After` awareness (`max_retries = 3`, up to `4` attempts), and preserves unscoreable metrics explicitly as `N/A` / `NaN` rather than substituting `0`.
-- **Actionable Diagnostics & CSV Export**: Distinguishes genuine low RAG quality scores (`< 0.65`) from upstream Gemini API availability failures, separates `Pass`, `Weak`, `Partial`, and `Failed` rows, supports per-question chunk inspection, and exports sanitized CSV reports.
-
----
-
-## Technology Stack
-
-| Layer | Technology / Package | Purpose |
-|---|---|---|
-| Frontend & Charts | `streamlit==1.68.0` | Multi-page app (`st.navigation`), ECharts comparisons, Mermaid pipeline diagram, themed UI |
-| Evaluation Metrics | `ragas==0.4.4`, `instructor==1.18.0`, `datasets==5.2.0` | Async Ragas evaluation for Context Precision, Faithfulness, and Answer Relevancy |
-| LLM & Embeddings | `google-genai==3.7.0` | Default LLM `gemini-3.5-flash-lite` (also `gemini-2.5-pro`, `gemini-2.0-flash`); default embeddings `gemini-embedding-001` (also `text-embedding-004`) |
-| Vector Retrieval | `faiss-cpu==1.16.0`, `numpy==2.5.5` | L2-normalized `IndexFlatIP` cosine similarity search with threshold pruning |
-| Document & Data Processing | `pymupdf==2.2`, `pandas==3.1.2`, `pydantic==2.14.4`, `jsonref==1.1.0` | In-memory PDF text extraction, dataset validation, DataFrame diagnostics, CSV export |
-| Configuration & Testing | `python-dotenv==1.2.4`, `pytest==9.2.0` | `.env` configuration loading; mocked offline unit, integration, and `AppTest` UI tests |
-
----
-
-## Evaluation Metrics
-
-RAG Evaluation Lab measures three complementary quality dimensions against a default weak-metric flag threshold of `0.65` (configurable from `0.30` to `0.90` in the sidebar):
-
-| Metric | Failure Mode Measured | Required Inputs | Interpretation & Engineering Signal |
-|---|---|---|---|
-| **Context Precision** | Retrieval ranking quality | `question`, `ground_truth`, `retrieved_contexts` | Measures whether relevant chunks are ranked above irrelevant noise. Low scores suggest tuning `chunk_size`, `chunk_overlap`, `top_k`, or retrieval similarity pruning. |
-| **Faithfulness** | Groundedness & hallucination | `question`, `generated_answer`, `retrieved_contexts` | Decomposes the generated answer into atomic claims and checks what fraction is directly supported by retrieved chunks. Low scores indicate unsupported claims or prompt drift. |
-| **Answer Relevancy** | Question-to-answer alignment | `question`, `generated_answer` + embeddings | Evaluates how directly and completely the response answers the prompt without evasion or off-topic filler. Low scores point to incomplete or tangential answers. |
-
-Metrics that fail after retry exhaustion remain `N/A` (`NaN` in DataFrames), compute per-question `mean_score` strictly across available finite scores, and mark rows as **`Partial`** (never `"Pass"`) with explicit error diagnostics explaining that upstream API errors are not RAG quality failures.
+Evaluates RAG pipelines across three independent metrics: **Context Precision**, **Faithfulness**, and **Answer Relevancy**.
 
 ---
 
@@ -99,6 +61,43 @@ rag-evaluation-lab/
 ├── requirements.txt                  # Pinned runtime dependencies
 └── requirements-dev.txt              # Development/test dependencies (`-r requirements.txt`, pytest)
 ```
+
+---
+
+## Evaluation Metrics
+
+RAG Evaluation Lab measures three complementary quality dimensions against a default weak-metric flag threshold of `0.65` (configurable from `0.30` to `0.90` in the sidebar):
+
+| Metric | Failure Mode Measured | Required Inputs | Interpretation & Engineering Signal |
+|---|---|---|---|
+| **Context Precision** | Retrieval ranking quality | `question`, `ground_truth`, `retrieved_contexts` | Measures whether relevant chunks are ranked above irrelevant noise. Low scores suggest tuning `chunk_size`, `chunk_overlap`, `top_k`, or retrieval similarity pruning. |
+| **Faithfulness** | Groundedness & hallucination | `question`, `generated_answer`, `retrieved_contexts` | Decomposes the generated answer into atomic claims and checks what fraction is directly supported by retrieved chunks. Low scores indicate unsupported claims or prompt drift. |
+| **Answer Relevancy** | Question-to-answer alignment | `question`, `generated_answer` + embeddings | Evaluates how directly and completely the response answers the prompt without evasion or off-topic filler. Low scores point to incomplete or tangential answers. |
+
+Metrics that fail after retry exhaustion remain `N/A` (`NaN` in DataFrames), compute per-question `mean_score` strictly across available finite scores, and mark rows as **`Partial`** (never `"Pass"`) with explicit error diagnostics explaining that upstream API errors are not RAG quality failures.
+
+---
+
+## Key Capabilities & Engineering Design
+
+- **Controlled In-Memory Pipeline**: Validates and extracts `.pdf` and `.txt` files in memory (`<= 10 MB` default per file), splits text along section headings, paragraph breaks, sentence boundaries, and word boundaries without broken fragments, and indexes chunks into a cosine-similarity **FAISS** (`IndexFlatIP`) vector store.
+- **Relevance-Pruned Retrieval**: Filters weak lower-ranked chunks using configurable cosine-similarity floor (`min_similarity = 0.15`) and top-match ratio (`min_score_ratio = 0.50`) thresholds while retaining the strongest positive match under default settings.
+- **Independent Ragas Scoring**: Evaluates each question across **Context Precision**, **Faithfulness**, and **Answer Relevancy** using `gemini-3.5-flash-lite` (default) and `gemini-embedding-001`.
+- **Zero Fabricated Scores & Resilient Execution**: Bounds judge concurrency (`2` concurrent judge calls), enforces `60s` request timeouts, retries transient `429`/`500`/`503`/`504` and timeout errors with exponential backoff, jitter, and `Retry-After` awareness (`max_retries = 3`, up to `4` attempts), and preserves unscoreable metrics explicitly as `N/A` / `NaN` rather than substituting `0`.
+- **Actionable Diagnostics & CSV Export**: Distinguishes genuine low RAG quality scores (`< 0.65`) from upstream Gemini API availability failures, separates `Pass`, `Weak`, `Partial`, and `Failed` rows, supports per-question chunk inspection, and exports sanitized CSV reports.
+
+---
+
+## Technology Stack
+
+| Layer | Technology / Package | Purpose |
+|---|---|---|
+| Frontend & Charts | `streamlit==1.68.0` | Multi-page app (`st.navigation`), ECharts comparisons, Mermaid pipeline diagram, themed UI |
+| Evaluation Metrics | `ragas==0.4.4`, `instructor==1.18.0`, `datasets==5.2.0` | Async Ragas evaluation for Context Precision, Faithfulness, and Answer Relevancy |
+| LLM & Embeddings | `google-genai==3.7.0` | Default LLM `gemini-3.5-flash-lite` (also `gemini-2.5-pro`, `gemini-2.0-flash`); default embeddings `gemini-embedding-001` (also `text-embedding-004`) |
+| Vector Retrieval | `faiss-cpu==1.16.0`, `numpy==2.5.5` | L2-normalized `IndexFlatIP` cosine similarity search with threshold pruning |
+| Document & Data Processing | `pymupdf==2.2`, `pandas==3.1.2`, `pydantic==2.14.4`, `jsonref==1.1.0` | In-memory PDF text extraction, dataset validation, DataFrame diagnostics, CSV export |
+| Configuration & Testing | `python-dotenv==1.2.4`, `pytest==9.2.0` | `.env` configuration loading; mocked offline unit, integration, and `AppTest` UI tests |
 
 ---
 
@@ -243,15 +242,9 @@ pytest -v
 
 ---
 
-## Screenshots / Live Demo *(Placeholders)*
+## Live Demo & Screenshots
 
-- **Live Demo URL**: `[Live Streamlit App URL — Placeholder: add deployed share.streamlit.io link after deployment]`
-
-| View | Placeholder |
-|---|---|
-| **Overview & Pipeline Diagram** | `![Overview Dashboard Placeholder — capture metric cards, Mermaid workflow, and sample kit loader]` |
-| **Document Upload & Retrieval Probe** | `![Document Upload Placeholder — capture chunk preview table and cosine-similarity FAISS retrieval probe]` |
-| **Results Dashboard & Partial Diagnostics** | `![Results Dashboard Placeholder — capture aggregate KPIs, ECharts bars, Partial/N/A diagnostics, and CSV download]` |
+- **Live Demo**: [https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)
 
 ---
 
