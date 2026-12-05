@@ -10,6 +10,25 @@ Built with Python, Ragas, Gemini API, Streamlit.
 
 Evaluates RAG pipelines across three independent metrics: **Context Precision**, **Faithfulness**, and **Answer Relevancy**.
 
+> **Troubleshooting:** First load may take 30–60 seconds if the app is waking from sleep.
+
+---
+
+## Sample Run (real output)
+
+Sample run: 10/12 metrics scored; 2 marked Partial due to upstream 503 after retries.
+
+| Question | Context Precision | Faithfulness | Answer Relevancy | Status |
+|---|---|---|---|---|
+| Q1: What is the monthly availability SLO and p95 latency target for the ACME Checkout API? | `N/A` *(HTTP 503 after 4 attempts)* | Scored *(Pass)* | Scored *(Pass)* | `Partial` |
+| Q2: Within how many minutes must a SEV-1 incident be acknowledged, and what happens if it is missed? | Scored *(Pass)* | Scored *(Pass)* | Scored *(Pass)* | `Pass` |
+| Q3: How often are embedding indexes refreshed and how are stale Redis cache entries invalidated? | `1.0` | Scored *(Pass)* | Scored *(Pass)* | `Pass` |
+| Q4: What canary rollout traffic percentages are used for production deployments? | `N/A` *(HTTP 503 after 4 attempts)* | Scored *(Pass)* | Scored *(Pass)* | `Partial` |
+
+`Partial` / `N/A` means a metric could not be scored because the judge API failed after retries — deliberately preserved as `N/A` instead of a misleading `0`.
+
+*Note: Exact decimal scores for Faithfulness, Answer Relevancy, and Q2 Context Precision were not persisted in repository logs from that run, so scored cells without saved decimals are labeled `Scored (Pass)` rather than approximated.*
+
 ---
 
 ## Architecture & Project Structure
@@ -245,6 +264,7 @@ pytest -v
 ## Live Demo & Screenshots
 
 - **Live Demo**: [https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)
+- **Troubleshooting**: First load may take 30–60 seconds if the app is waking from sleep.
 
 > SCREENSHOTS NEEDED: capture overview.png, upload_probe.png, results.png from the live demo and place in docs/screenshots/
 
