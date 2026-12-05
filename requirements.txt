@@ -1,0 +1,12 @@
+streamlit==1.68.0
+ragas==0.4.4
+google-genai==3.7.0
+faiss-cpu==1.16.0
+pymupdf==2.2
+python-dotenv==1.2.4
+pandas==3.1.2
+numpy==2.5.5
+datasets==5.2.0
+pydantic==2.14.4
+instructor==1.18.0
+jsonref==1.1.0

@@ -1,0 +1,10 @@
+[project]
+name = "rag-evaluation-lab"
+version = "1.0.0"
+description = "Production-quality RAG Evaluation Lab using Ragas, Gemini, FAISS, PyMuPDF, and Streamlit."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
