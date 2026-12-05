@@ -9,7 +9,10 @@ from typing import Any, Mapping
 from dotenv import load_dotenv
 
 APP_TITLE = "RAG Evaluation Lab"
-APP_SUBTITLE = "Systematic Retrieval, Groundedness & Relevancy Evaluation with Ragas + Gemini"
+APP_TAGLINE = "Retrieval. Groundedness. Relevancy."
+APP_DESCRIPTOR = "Live RAG Quality Assessment Platform"
+APP_PAGE_TITLE = "RAG Evaluation Lab | RAG Quality Assessment"
+APP_SUBTITLE = f"{APP_TAGLINE} — {APP_DESCRIPTOR}"
 
 SUPPORTED_EXTENSIONS: tuple[str, ...] = (".pdf", ".txt")
 SUPPORTED_MIME_TYPES: tuple[str, ...] = ("application/pdf", "text/plain")

@@ -20,6 +20,8 @@ chunks = st.session_state.get("chunks", [])
 samples = st.session_state.get("eval_samples", [])
 index_ready = is_index_ready()
 
+st.markdown("Evaluate RAG retrieval quality, answer faithfulness, and answer relevancy.")
+
 with st.container(horizontal=True):
     st.metric("Documents loaded", str(len(docs)), border=True)
     st.metric("Prepared chunks", str(len(chunks)), border=True)

@@ -12,11 +12,12 @@ _SRC_DIR = str(Path(__file__).resolve().parent / "src")
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
-from rag_eval_lab.config import APP_SUBTITLE, APP_TITLE  # noqa: E402
+from rag_eval_lab.config import APP_PAGE_TITLE, APP_TAGLINE, APP_TITLE  # noqa: E402
 from rag_eval_lab.ui.sidebar import render_sidebar  # noqa: E402
 from rag_eval_lab.ui.state import init_session_state  # noqa: E402
 
 st.set_page_config(
+    page_title=APP_PAGE_TITLE,
     page_icon=":material/analytics:",
     layout="wide",
 )
@@ -74,7 +75,9 @@ pages = [
 current_page = st.navigation(pages, position="top")
 render_sidebar()
 
-st.title(f"{APP_TITLE} — {current_page.title}", icon=current_page.icon, anchor=False)
-st.caption(APP_SUBTITLE)
+st.title(APP_TITLE, icon=":material/analytics:", anchor=False)
+st.caption(APP_TAGLINE)
+if current_page.title != "Overview":
+    st.header(current_page.title, icon=current_page.icon, anchor=False)
 
 current_page.run()

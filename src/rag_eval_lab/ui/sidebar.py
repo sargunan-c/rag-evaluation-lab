@@ -5,6 +5,8 @@ from __future__ import annotations
 import streamlit as st
 
 from rag_eval_lab.config import (
+    APP_DESCRIPTOR,
+    APP_TITLE,
     AVAILABLE_EMBEDDING_MODELS,
     AVAILABLE_LLM_MODELS,
     MAX_CHUNK_SIZE,
@@ -20,7 +22,10 @@ from rag_eval_lab.utils import mask_api_key
 def render_sidebar() -> None:
     """Render shared configuration controls and pipeline status in the sidebar."""
     with st.sidebar:
-        st.header("Pipeline Configuration", anchor=False)
+        st.header(APP_TITLE, icon=":material/analytics:", anchor=False)
+        st.caption(APP_DESCRIPTOR)
+        st.divider()
+        st.subheader("Pipeline Configuration", anchor=False)
 
         api_key = get_active_api_key()
         if api_key:
