@@ -246,6 +246,13 @@ pytest -v
 
 - **Live Demo**: [https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/](https://rag-evaluation-lab-kplscavhcvhqddcodgfmbp.streamlit.app/)
 
+> SCREENSHOTS NEEDED: capture overview.png, upload_probe.png, results.png from the live demo and place in docs/screenshots/
+
+Required captures from the live deployed workflow:
+1. `docs/screenshots/overview.png` — Overview page showing the **Load sample runbook and 4 Q&A pairs** action and readiness summary
+2. `docs/screenshots/upload_probe.png` — Document Upload / Retrieval Probe view showing chunking and cosine-similarity results
+3. `docs/screenshots/results.png` — Results Dashboard displaying metric cards and `Partial` / `N/A` diagnostics
+
 ---
 
 ## Limitations & Operational Notes
